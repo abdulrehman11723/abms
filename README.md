@@ -9,7 +9,7 @@
 The online shop of **Abdul Rehman Auto & Shock Specialist**.<br>
 Shocks, silencers, locks and tuning for CD 70, CG 125 and China bikes, ordered on WhatsApp.
 
-[**Order on WhatsApp**](https://wa.me/923144712975) · [**Watch us on TikTok**](https://www.tiktok.com/@abdulrehman.abms.beat) · [**Find the workshop**](https://www.google.com/maps/search/?api=1&query=Sultan%20Mehmood%20Road%2C%20Bijli%20Ghar%2C%20near%20Hascol%20petrol%20pump%2C%20Sukh%20Nehar%20stop%2C%20Shalimar%20Bagh%2C%20Lahore)
+[**Visit the shop**](https://abmsmotorcycleparts.com) · [**Order on WhatsApp**](https://wa.me/923144712975) · [**Watch us on TikTok**](https://www.tiktok.com/@abdulrehman.abms.beat) · [**Find the workshop**](https://www.google.com/maps/search/?api=1&query=Sultan%20Mehmood%20Road%2C%20Bijli%20Ghar%2C%20near%20Hascol%20petrol%20pump%2C%20Sukh%20Nehar%20stop%2C%20Shalimar%20Bagh%2C%20Lahore)
 
 <img src="docs/home.webp" alt="ABMS home page with a pair of red rear shocks" width="100%">
 
@@ -84,7 +84,7 @@ npm run build
 
 | To change | Edit |
 | --- | --- |
-| WhatsApp number, order email, shop name, address, TikTok | `src/lib/site.ts` |
+| Live address, WhatsApp number, order email, shop name, address, TikTok | `src/lib/site.ts` |
 | Products and prices | `src/lib/products.ts` |
 | Product photos (4:5) | `public/parts/<slug>.webp` |
 | Home page TikTok videos | `src/lib/videos.ts`, with a cover for each in `public/videos/<id>.webp` |
@@ -104,7 +104,7 @@ Products with `price: null` show "Price on WhatsApp". Replace null with the pric
 
 ### Going live
 
-The project is ready for Vercel (`vercel.json`). The site uses the project's main Vercel domain by itself. For your own domain, set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) so that links, schema and the sitemap use the right address.
+The project is ready for Vercel (`vercel.json`). The live address is `url` in `src/lib/site.ts`. Links, schema, the sitemap, `robots.txt` and `llms.txt` all follow it. In Vercel, make `abmsmotorcycleparts.com` the main domain and redirect `www` to it.
 
 ---
 

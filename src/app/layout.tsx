@@ -18,7 +18,7 @@ const condensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url || "http://localhost:3000"),
+  metadataBase: new URL(site.url),
   title: { default: pageSeo.home.title, template: `%s | ${site.name}` },
   description: pageSeo.home.description,
   openGraph: { siteName: site.name, type: "website", locale: "en_PK" },

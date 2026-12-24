@@ -1,7 +1,3 @@
-/** The address set by hand, or the main domain of the Vercel project when there is none. */
-const vercelDomain = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "")).replace(/\/$/, "");
-
 const address = {
   street: "Sultan Mehmood Road, Bijli Ghar, near Hascol petrol pump, Sukh Nehar stop",
   area: "Shalimar Bagh",
@@ -23,5 +19,6 @@ export const site = {
   address,
   fullAddress,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
-  url: siteUrl,
+  /** The live address, without a slash at the end. Canonical links, the sitemap, robots.txt, llms.txt and schema all use it. */
+  url: "https://abmsmotorcycleparts.com",
 };

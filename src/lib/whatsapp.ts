@@ -18,7 +18,7 @@ export const emailUrl = (subject: string, message: string) =>
 export function orderMessage(lines: OrderLine[], customer?: Customer) {
   const items = lines.map(({ product, qty }, i) => {
     const row = `${i + 1}. *${product.title}*\n   Qty: ${qty}${product.price === null ? ", please tell me the price" : ` x ${formatPrice(product.price)} = ${formatPrice(product.price * qty)}`}`;
-    return site.url ? `${row}\n   ${site.url}/products/${product.slug}` : row;
+    return `${row}\n   ${site.url}/products/${product.slug}`;
   });
   const details = customer
     ? [

@@ -16,7 +16,8 @@ export function GET() {
 - ${mdLink("Price list", "/pricing.md")}: every part and service with its price
 - ${mdLink("Site summary", "/llms.txt")}: products, guides and common questions
 - ${mdLink("All parts", "/shop")}: the shop page for people
-- ${mdLink("Bike care guides", "/blog")}: finding a fault and choosing a part${site.url ? `\n- ${mdLink("Sitemap", "/sitemap.xml")}` : ""}
+- ${mdLink("Bike care guides", "/blog")}: finding a fault and choosing a part
+- ${mdLink("Sitemap", "/sitemap.xml")}
 
 Parts by bike: ${bikes.map((b) => mdLink(b.name, `/shop/${b.slug}`)).join(", ")}.`,
     `## How to place an order

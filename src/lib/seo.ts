@@ -4,8 +4,7 @@ import { productDetails } from "./product-details";
 import { bikeName, categoryName, formatPrice, imageSrc, type Product } from "./products";
 import { site } from "./site";
 
-const base = site.url || "http://localhost:3000";
-export const absolute = (path: string) => base + path;
+export const absolute = (path: string) => site.url + path;
 
 /**
  * Title, description and focus keyword of the fixed pages.
