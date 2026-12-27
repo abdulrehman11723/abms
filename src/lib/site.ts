@@ -19,6 +19,10 @@ export const site = {
   address,
   fullAddress,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`,
+  /** Google Search Console: proves that the site is ours. */
+  googleVerification: "w33Uk3U3hgw0mrjrlO72vx1eDXwxNFZNOCak9jsTfp0",
+  /** Google Tag Manager container. Google Analytics is set up inside it. */
+  googleTag: "GTM-TM5T336Q",
   /** The live address, without a slash at the end. Canonical links, the sitemap, robots.txt, llms.txt and schema all use it. */
   url: "https://abmsmotorcycleparts.com",
 };

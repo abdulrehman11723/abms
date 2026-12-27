@@ -85,6 +85,7 @@ npm run build
 | To change | Edit |
 | --- | --- |
 | Live address, WhatsApp number, order email, shop name, address, TikTok | `src/lib/site.ts` |
+| Google Search Console and Tag Manager codes | `src/lib/site.ts` |
 | Products and prices | `src/lib/products.ts` |
 | Product photos (4:5) | `public/parts/<name>.webp`, with the name in `images` in `src/lib/products.ts` (not needed when it is the slug) |
 | Tuning prices | `src/lib/products.ts`, **and** the posters `public/tuning-*.webp` and `public/parts/*-tuning-poster.webp`, which have the prices drawn on them |

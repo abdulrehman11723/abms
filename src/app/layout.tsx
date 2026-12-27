@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { GoogleTag } from "@/components/google-tag";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: pageSeo.home.title, template: `%s | ${site.name}` },
   description: pageSeo.home.description,
+  verification: { google: site.googleVerification },
   openGraph: { siteName: site.name, type: "website", locale: "en_PK" },
 };
 
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <JsonLd data={businessSchema} />
+        <GoogleTag />
         <a
           href={whatsappUrl(`Assalam o Alaikum ${site.name}, I have a question.`)}
           target="_blank"
