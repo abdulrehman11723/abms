@@ -59,7 +59,7 @@ Do not cover a wet bike. A cover traps the water and rust starts underneath it.
 
 ## How to stop rust after the monsoon
 
-Look at the places you do not normally see: below the seat, under the mudguards, around the silencer bracket and on the spokes. Clean light rust with a soft brush, dry the area and put on a thin film of oil or a touch of paint. On chrome, use polish instead of sandpaper. Our guide to [choosing a bike silencer](/blog/bike-silencer-buying-guide-lahore) has more on chrome care.
+Look at the places you do not normally see: below the seat, under the mudguards, around the silencer bracket and on the spokes. Clean light rust with a soft brush, dry the area and put on a thin film of oil or a touch of paint. On chrome, use polish instead of sandpaper. If the pipe already has a hole, read about [bike silencer repair](/blog/bike-silencer-repair-lahore). Our guide to [choosing a bike silencer](/blog/bike-silencer-buying-guide-lahore) has more on chrome care.
 
 At the end of the season, check the brakes, wheel bearings and handle bearings. If the wheel makes a grinding noise or the handle feels rough, water has washed out the grease.
 

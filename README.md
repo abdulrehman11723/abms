@@ -101,6 +101,7 @@ Products with `price: null` show "Price on WhatsApp". Replace null with the pric
 
 - To replace a photo that is already live, save the new one under a **new name**. Vercel can keep showing the old picture for weeks when the name stays the same. For blog covers, raise `version` in `covers.json`.
 - `node scripts/make-blog-covers.mjs` makes the blog covers from the product photos. Every post needs an entry in `src/content/blog/covers.json` first.
+- `scripts/make-silencer-art.mjs` draws the silencer pictures used in the blog.
 - `scripts/prepare-images.mjs` crops the original photos, turns the green mat charcoal and compresses them.
 - The pictures in this file are in `docs/`. They are not used by the website.
 

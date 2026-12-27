@@ -80,7 +80,7 @@ Change weak parts before the trip, not after it. A small oil leak in Lahore can 
 
 - Check that the bike stands level and both sides are at the same height.
 - Make sure the chain does not become too tight when someone sits on the bike.
-- Look for space between the shock, the silencer and the chain cover.
+- Look for space between the shock, the [silencer](/blog/cg-125-silencer-price-lahore) and the chain cover.
 - Tighten the bolts again after a few days.
 
 New shocks can feel firm at first, because you were used to weak ones. Give them a week before you judge them. If you want to understand the parts better, read [shock pump vs shock spring](/blog/shock-pump-vs-shock-spring).

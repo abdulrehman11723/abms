@@ -1,4 +1,8 @@
 {
+  "cg-125-silencer-price-lahore": { "panels": ["bike:whole", "beat-silencer-chrome"], "alt": "Red Honda CG 125 beside a chrome Beat silencer by ABMS" },
+  "cd-70-silencer-price-lahore": { "panels": ["art:pipes", "beat-silencer-chrome-2"], "alt": "Pair of chrome bike silencers and the ABMS name stamped on the bracket" },
+  "loud-bike-silencer-lahore": { "panels": ["beat-silencer-chrome", "art:sound"], "alt": "Chrome Beat silencer beside a sound wave" },
+  "bike-silencer-repair-lahore": { "panels": ["art:repair", "bike:exhaust"], "alt": "Silencer with its leaking places marked, beside a motorcycle exhaust" },
   "bike-shock-repair-lahore": { "panels": ["cg-125-rear-shock", "rear-shock-spring-cg-125", "abms-rear-shock-pump-cg-125"], "alt": "CG 125 rear shock, shock spring and ABMS shock pump, the parts checked in a bike shock repair" },
   "signs-of-bad-bike-shocks": { "version": 2, "panels": ["rear-shock-china-bike", "cg-125-front-shock", "oil-seal-cg-125"], "alt": "Rear shocks, front shocks and oil seals, the parts to check for signs of bad bike shocks" },
   "best-shocks-for-cg-125": { "version": 2, "panels": ["bike:rear", "cg-125-rear-shock", "cg-125-front-shock"], "alt": "Back of a red CG 125 beside chrome rear shocks and front shocks" },

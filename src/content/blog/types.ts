@@ -27,8 +27,9 @@ export type RawPost = {
   answer: string;
   /**
    * ## and ### headings, "- " and "1. " lists, **bold**, [links](/path).
-   * {price:product-slug} prints the current price. A line with {prices:slug,slug} prints a price table.
+   * {price:product-slug} prints the current price, also in the answer and the FAQs. A line with {prices:slug,slug} prints a price table.
    * A line with {photos:slug,slug} shows up to three product photos with links.
+   * A line with {image:/blog/file.webp|What it shows} shows a 1200x675 picture from public/.
    */
   body: string;
   /** One per line: "Question? Answer." */

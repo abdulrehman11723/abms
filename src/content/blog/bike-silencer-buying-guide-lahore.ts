@@ -8,6 +8,7 @@ export const post: RawPost = {
   title: "How to Choose a Bike Silencer in Lahore | ABMS Guide",
   description: "Choosing a bike silencer in Lahore? Check the fitting, chrome, sound and price first, and avoid copies and fines. A guide for 70 and 125 riders.",
   published: "2026-12-24",
+  updated: "2026-12-27",
   shop: ["silencers", "cg-125", "cd-70"],
   answer: "Choose a silencer that is made for your bike, has even chrome and clean welds, seals tightly at the engine and is not louder than the rules allow. Confirm the fitting by model year before you pay.",
   body: `
@@ -48,7 +49,7 @@ If someone offers you a Beat silencer with a sticker but no stamp, send us a pho
 
 ## Loud silencers and traffic fines
 
-Traffic police can fine riders for a silencer that is modified to be louder than normal. Rules and fines change, so check the current position with the [Punjab Police](https://punjabpolice.gov.pk/) or your local traffic office. Think of your neighbours too. A deep, controlled sound is pleasant. A pipe with its inside removed is only noise.
+Traffic police can fine riders for a silencer that is modified to be louder than normal. Rules and fines change, so check the current position with the [Punjab Police](https://punjabpolice.gov.pk/) or your local traffic office. Think of your neighbours too. A deep, controlled sound is pleasant. A pipe with its inside removed is only noise. Our guide to [loud bike silencers](/blog/loud-bike-silencer-lahore) explains why.
 
 Do not remove the inner part of a silencer to change its sound. It can also reduce pickup at low speed, which is where you ride most in city traffic.
 
@@ -68,6 +69,8 @@ Fitting looks simple, but most complaints about a new silencer come from this st
 6. Start the bike and hold your hand near the joint, without touching it. You should not feel air.
 7. Check the bolts again after the first few rides.
 
+The model checks are in our [CG 125 silencer](/blog/cg-125-silencer-price-lahore) and [CD 70 silencer](/blog/cd-70-silencer-price-lahore) guides.
+
 If the pipe has to be forced into place, stop. A pipe that is under stress will crack at the bracket.
 
 ## Silencer sounds and what they mean
@@ -78,7 +81,7 @@ If the pipe has to be forced into place, stop. A pipe that is under stress will 
 - **A deep sound that gets louder each week:** a hole is growing, usually on the underside.
 - **A blocked, breathless feeling:** the pipe is choked with carbon.
 
-Check the gasket and bolts before you blame the silencer itself. They are the cheapest part of the job.
+Check the gasket and bolts before you blame the silencer itself. They are the cheapest part of the job. If the pipe has a hole, see when a [silencer repair](/blog/bike-silencer-repair-lahore) is worth it.
 
 ## Before you order
 

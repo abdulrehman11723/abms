@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ProductPhoto } from "@/components/product-photo";
 import { richText } from "@/components/rich-text";
@@ -68,6 +69,8 @@ export function ArticleBody({ body }: { body: string }) {
         if (prices) return <Prices key={i} slugs={prices[1].split(",")} />;
         const photos = /^\{photos:(.+)\}$/.exec(block);
         if (photos) return <Photos key={i} slugs={photos[1].split(",")} />;
+        const image = /^\{image:([^|]+)\|(.+)\}$/.exec(block);
+        if (image) return <Image key={i} src={image[1]} alt={image[2]} width={1200} height={675} sizes="(min-width: 1024px) 800px, 100vw" className="mt-9 h-auto w-full rounded-xl" />;
         const lines = block.split("\n");
         if (lines[0].startsWith("- "))
           return <ul key={i} className="mt-5 grid list-disc gap-2.5 pl-6 marker:text-red">{lines.map((l) => <li key={l}>{richText(l.slice(2))}</li>)}</ul>;

@@ -1,11 +1,11 @@
 export const categories = [
+  { slug: "silencers", name: "Silencers", cover: "beat-silencer-chrome" },
   { slug: "front-shocks", name: "Front Shocks", cover: "cg-125-front-shock" },
   { slug: "rear-shocks", name: "Rear Shocks", cover: "rear-shock-china-bike" },
   { slug: "shock-pumps", name: "Shock Pumps", cover: "abms-rear-shock-pump-cg-125" },
   { slug: "springs", name: "Springs", cover: "rear-shock-spring-cg-125" },
-  { slug: "silencers", name: "Silencers", cover: "beat-silencer-chrome" },
   { slug: "locks", name: "Locks", cover: "abms-safety-lock-black" },
-  { slug: "accessories", name: "Accessories", cover: "mt-footrest-cd-70" },
+  { slug: "accessories", name: "Accessories", cover: "abms-handle-cupset" },
   { slug: "electrical", name: "Electrical", cover: "abms-genuine-cdi-unit" },
   { slug: "oil-seals", name: "Oil Seals", cover: "oil-seal-cg-125" },
   { slug: "shock-parts", name: "Shock Parts", cover: "front-shock-nozzle-cg-125" },

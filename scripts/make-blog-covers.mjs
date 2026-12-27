@@ -53,6 +53,7 @@ async function panel(source, width, shift) {
     const top = Math.floor(space / 2);
     return sharp(img.data).extend({ top, bottom: space - top, extendWith: "copy" }).toBuffer();
   }
+  if (source.startsWith("art:")) return sharp(`scripts/assets/${source.slice(4)}.webp`).resize(width, H, { fit: "cover" }).toBuffer();
   if (source.startsWith("bike:")) return crop("public/banner-mobile.webp", bike[source.slice(5)], width, shift);
   return sharp(`public/parts/${source}.webp`).resize(width, H, { fit: "cover" }).toBuffer();
 }

@@ -122,7 +122,8 @@ function ShockBanner() {
 
 export default function Home() {
   const beat = getProduct("beat-silencer-chrome");
-  const extras = products.filter((p) => ["locks", "electrical"].includes(p.category));
+  // Our own products, the ones shown nowhere else on this page first.
+  const own = products.filter((p) => /^(ABMS|Beat)/.test(p.title)).sort((a, b) => Number(b.slug === "abms-handle-cupset") - Number(a.slug === "abms-handle-cupset"));
 
   return (
     <>
@@ -191,8 +192,8 @@ export default function Home() {
       </section>
 
       <section className="wrap py-16 sm:py-24">
-        <SectionHeading title="ABMS locks and CDI" text="Our own products, with the ABMS name on each one." href="/shop/locks" linkLabel="View locks" />
-        <ProductGrid products={extras} />
+        <SectionHeading title="Made by ABMS" text="Our own handle cupset, locks, CDI unit, shock pumps and silencer." href="/shop" linkLabel="View all parts" />
+        <ProductGrid products={own} />
       </section>
 
       <section className="bg-red py-16 text-white sm:py-20">

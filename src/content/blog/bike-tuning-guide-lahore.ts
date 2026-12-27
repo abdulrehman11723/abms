@@ -20,6 +20,7 @@ Ask ten riders what bike tuning means and you will hear ten answers. For some it
 - Pickup is slow, even with no passenger.
 - You fill petrol more often for the same daily route.
 - Black or blue smoke comes from the silencer.
+- The bike pops or has become [louder than normal](/blog/loud-bike-silencer-lahore).
 - The engine sounds louder or rougher than before.
 
 One of these may be a small fault. Two or more together mean it is time.

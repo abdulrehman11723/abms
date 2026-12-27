@@ -20,6 +20,10 @@ import { post as handle } from "./bike-handle-shaking-cupset";
 import { post as pumpOrSpring } from "./shock-pump-vs-shock-spring";
 import { post as chain } from "./bike-chain-maintenance-guide";
 import { post as tyres } from "./bike-tyre-pressure-guide";
+import { post as silencer125 } from "./cg-125-silencer-price-lahore";
+import { post as silencer70 } from "./cd-70-silencer-price-lahore";
+import { post as loud } from "./loud-bike-silencer-lahore";
+import { post as silencerRepair } from "./bike-silencer-repair-lahore";
 import covers from "./covers.json";
 import { topics, type RawPost } from "./types";
 
@@ -50,6 +54,7 @@ function prepare(raw: RawPost) {
     image: `/blog/${raw.slug}${"version" in cover ? `-v${cover.version}` : ""}.webp`,
     imageAlt: cover.alt,
     topicName: topics.find((t) => t.slug === raw.topic)!.name,
+    answer: fillPrices(raw.answer),
     body,
     faqs,
     words,
@@ -62,7 +67,7 @@ export type Post = ReturnType<typeof prepare>;
 
 /** In the order they appear on the blog page. Add a new post here. */
 export const posts: Post[] = [
-  repair, compare, signs, checklist, cg125, average, cd70, usedBike, oilLeak, cdi, tuning,
+  silencer125, silencer70, loud, silencerRepair, repair, compare, signs, checklist, cg125, average, cd70, usedBike, oilLeak, cdi, tuning,
   winter, pumpOrSpring, engineOil, china, handle, silencer, chain, theft, tyres, rain,
 ].map(prepare);
 
@@ -78,24 +83,25 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 /** The guides linked from each /shop page, most useful first. Together they link to every post. */
 const shopGuides: Record<string, RawPost[]> = {
-  "cd-70": [cd70, compare, tyres],
-  "cg-125": [cg125, compare, engineOil],
+  "cd-70": [cd70, silencer70, compare],
+  "cg-125": [cg125, silencer125, compare],
   "china-bike": [china, checklist, chain],
   "front-shocks": [oilLeak, handle, signs],
   "rear-shocks": [signs, repair, cg125],
   "shock-pumps": [pumpOrSpring, repair, signs],
   springs: [pumpOrSpring, cd70, signs],
-  silencers: [silencer, average, tuning],
+  silencers: [silencer, loud, silencerRepair],
   locks: [theft, usedBike, checklist],
-  accessories: [rain, handle, chain],
+  accessories: [handle, rain, tyres],
   electrical: [cdi, winter, rain],
   "oil-seals": [oilLeak, repair, rain],
   "shock-parts": [oilLeak, repair, signs],
-  services: [tuning, average, winter],
+  services: [tuning, engineOil, average],
 };
 
 /** Accessories have little in common, so they get their own guides. */
 const productGuides: Record<string, RawPost[]> = {
+  "beat-silencer-chrome": [silencer125, silencer70, silencer],
   "abms-handle-cupset": [handle, checklist, usedBike],
   "mt-footrest-cd-70": [cd70, compare, checklist],
   "extended-mud-flap-cg-125": [rain, chain, engineOil],
