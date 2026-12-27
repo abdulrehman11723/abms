@@ -12,9 +12,9 @@ export const absolute = (path: string) => site.url + path;
  */
 export const pageSeo = {
   home: {
-    keyword: "motorcycle spare parts in lahore",
-    title: "Motorcycle Spare Parts in Lahore | Bike Shocks | ABMS",
-    description: "Motorcycle spare parts in Lahore for Honda CD 70, CG 125 and China bikes. Shocks, pumps, silencers and locks from ABMS. Order on WhatsApp.",
+    keyword: "beat silencer in lahore",
+    title: "Beat Silencer in Lahore | Bike Silencers & Parts | ABMS",
+    description: "Beat silencer by ABMS in Lahore: powerful sound and chrome finish. Bike silencers, shocks and parts for CD 70, CG 125 and China bikes. Order on WhatsApp.",
   },
   shop: {
     keyword: "bike parts price in lahore",
