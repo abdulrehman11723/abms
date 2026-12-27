@@ -24,5 +24,5 @@ export const site = {
   /** Google Tag Manager container. Google Analytics is set up inside it. */
   googleTag: "GTM-TM5T336Q",
   /** The live address, without a slash at the end. Canonical links, the sitemap, robots.txt, llms.txt and schema all use it. */
-  url: "https://abmsmotorcycleparts.com",
+  url: "https://www.abmsmotorcycleparts.com",
 };

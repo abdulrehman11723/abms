@@ -9,7 +9,7 @@
 The online shop of **Abdul Rehman Auto & Shock Specialist**.<br>
 Shocks, silencers, locks and tuning for CD 70, CG 125 and China bikes, ordered on WhatsApp.
 
-[**Visit the shop**](https://abmsmotorcycleparts.com) · [**Order on WhatsApp**](https://wa.me/923144712975) · [**Watch us on TikTok**](https://www.tiktok.com/@abdulrehman.abms.beat) · [**Find the workshop**](https://www.google.com/maps/search/?api=1&query=Sultan%20Mehmood%20Road%2C%20Bijli%20Ghar%2C%20near%20Hascol%20petrol%20pump%2C%20Sukh%20Nehar%20stop%2C%20Shalimar%20Bagh%2C%20Lahore)
+[**Visit the shop**](https://www.abmsmotorcycleparts.com) · [**Order on WhatsApp**](https://wa.me/923144712975) · [**Watch us on TikTok**](https://www.tiktok.com/@abdulrehman.abms.beat) · [**Find the workshop**](https://www.google.com/maps/search/?api=1&query=Sultan%20Mehmood%20Road%2C%20Bijli%20Ghar%2C%20near%20Hascol%20petrol%20pump%2C%20Sukh%20Nehar%20stop%2C%20Shalimar%20Bagh%2C%20Lahore)
 
 <img src="docs/home.webp" alt="ABMS home page with the chrome Beat silencer" width="100%">
 
@@ -108,7 +108,7 @@ Products with `price: null` show "Price on WhatsApp". Replace null with the pric
 
 ### Going live
 
-The project is ready for Vercel (`vercel.json`). The live address is `url` in `src/lib/site.ts`. Links, schema, the sitemap, `robots.txt` and `llms.txt` all follow it. In Vercel, make `abmsmotorcycleparts.com` the main domain and redirect `www` to it.
+The project is ready for Vercel (`vercel.json`). The live address is `url` in `src/lib/site.ts`. Links, schema, the sitemap, `robots.txt` and `llms.txt` all follow it. In Vercel, `www.abmsmotorcycleparts.com` is the main domain and the address without `www` redirects to it. Keep `url` the same as the main domain.
 
 ---
 
