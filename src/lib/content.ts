@@ -38,6 +38,11 @@ export const categoryContent: Record<string, CategoryContent | undefined> = {
     about: "A small metal lock with the ABMS name engraved on the body. It comes with the keys shown in the photo.",
     checks: ["Tell us your bike model so we can confirm where the lock fits.", "Keep one key at home as a spare."],
   },
+  cupsets: {
+    intro: "ABMS handle cupsets for smooth, steady steering.",
+    about: "The cupset is the set of steel cups and balls in the neck of the frame. It lets the handle turn smoothly and without play.",
+    checks: ["Tell us your bike model and year so we can confirm the size.", "Change the full set, not only the balls.", "The front of the bike has to come apart to fit it, so ask a mechanic to do the work."],
+  },
   accessories: {
     intro: "Footrests and mud flaps for CD 70 and CG 125.",
     about: "A bolt-on part for your bike, shown exactly as it comes in the photo.",

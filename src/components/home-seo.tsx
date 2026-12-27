@@ -152,7 +152,7 @@ export function HomeGuide() {
             <p className="mt-3">
               Markets and streets are where most bikes disappear. A second metal <A href="/shop/locks">bike safety lock</A> makes
               yours a harder target, and so do these ways to <A href="/blog/prevent-bike-theft-lahore">prevent bike theft</A>. We also have <A href="/shop/accessories">bike accessories</A> such as the CD 70 footrest,
-              the extended CG 125 mud flap and the handle cupset.
+              the extended CG 125 mud flap and the <A href="/shop/cupsets">handle cupset</A>.
             </p>
           </div>
         </div>

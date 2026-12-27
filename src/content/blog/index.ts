@@ -92,7 +92,8 @@ const shopGuides: Record<string, RawPost[]> = {
   springs: [pumpOrSpring, cd70, signs],
   silencers: [silencer, loud, silencerRepair],
   locks: [theft, usedBike, checklist],
-  accessories: [handle, rain, tyres],
+  cupsets: [handle, checklist, usedBike],
+  accessories: [rain, tyres, chain],
   electrical: [cdi, winter, rain],
   "oil-seals": [oilLeak, repair, rain],
   "shock-parts": [oilLeak, repair, signs],
@@ -102,7 +103,6 @@ const shopGuides: Record<string, RawPost[]> = {
 /** Accessories have little in common, so they get their own guides. */
 const productGuides: Record<string, RawPost[]> = {
   "beat-silencer-chrome": [silencer125, silencer70, silencer],
-  "abms-handle-cupset": [handle, checklist, usedBike],
   "mt-footrest-cd-70": [cd70, compare, checklist],
   "extended-mud-flap-cg-125": [rain, chain, engineOil],
 };

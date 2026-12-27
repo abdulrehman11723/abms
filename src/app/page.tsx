@@ -131,7 +131,7 @@ export default function Home() {
 
       <section className="wrap py-16 sm:py-24">
         <SectionHeading title="Shop by part" text="Start with the part you need, then choose your bike." href="/shop" linkLabel="View all parts" />
-        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {activeCategories.map((c) => c.cover && (
             <li key={c.slug}>
               <Link href={`/shop/${c.slug}`} className="group relative block aspect-4/5 overflow-hidden rounded-xl bg-coal text-white">
@@ -139,7 +139,7 @@ export default function Home() {
                   src={imageSrc(c.cover)}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 240px, 50vw"
+                  sizes="(min-width: 1280px) 200px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 via-35% to-transparent to-60%" />

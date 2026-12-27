@@ -8,7 +8,7 @@ export const post: RawPost = {
   title: "Bike Handle Shaking or Stuck? Causes, Lahore Guide | ABMS",
   description: "Bike handle shaking at speed or sticking in the middle? Check tyres, wheel, cupset and front shocks in the right order. A guide for Lahore riders.",
   published: "2026-12-24",
-  shop: ["accessories", "front-shocks", "cg-125"],
+  shop: ["cupsets", "front-shocks", "cg-125"],
   answer: "A handle that shakes is usually caused by low tyre pressure, a bent rim, loose wheel bearings or a loose cupset. A handle that sticks or clicks in the middle almost always means the cupset is worn and needs changing.",
   body: `
 Your hands feel a problem before your eyes see it. Bike handle shaking can start as a light tremble at one speed and become frightening on the Ring Road or a flyover. A handle that clicks into the middle is a different fault, with its own cause. This guide helps you separate the two and fix them in the right order.
@@ -42,7 +42,7 @@ A loose cupset can sometimes be tightened. A dented one cannot be saved by tight
 
 The full set should be changed together: both cups, both rings and the balls. New balls in old cups wear out quickly. The front has to be taken apart, so use a mechanic with the right tools. Ask for fresh grease, and test the bike before you leave.
 
-ABMS has a [handle cupset](/products/abms-handle-cupset). Send us your bike model on WhatsApp for the price and size. You will find it with our other [bike accessories](/shop/accessories).
+ABMS has a [handle cupset](/products/abms-handle-cupset). Send us your bike model on WhatsApp for the price and size. You will find it on the [handle cupsets](/shop/cupsets) page.
 
 ## Could it be the front shocks?
 

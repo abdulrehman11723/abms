@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { activeCategories, bikes } from "@/lib/products";
@@ -6,22 +6,44 @@ import { site } from "@/lib/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
-const pages = [
-  { href: "/shop", label: "All parts" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About us" },
-  { href: "/contact", label: "Contact and FAQs" },
-  { href: "/cart", label: "Your cart" },
-];
-
 const shockSlugs = ["front-shocks", "rear-shocks", "shock-pumps", "springs", "oil-seals", "shock-parts"];
-const partGroups = [
-  { title: "Shocks", items: activeCategories.filter((c) => shockSlugs.includes(c.slug)) },
-  { title: "Other parts", items: activeCategories.filter((c) => !shockSlugs.includes(c.slug)) },
+const toLink = (c: { slug: string; name: string }) => ({ href: `/shop/${c.slug}`, label: c.name });
+
+/** Keep the same number of links in each column, so they end on one line. */
+const columns = [
+  { title: "Shocks", links: activeCategories.filter((c) => shockSlugs.includes(c.slug)).map(toLink) },
+  { title: "Other parts", links: activeCategories.filter((c) => !shockSlugs.includes(c.slug)).map(toLink) },
+  {
+    title: "Shop",
+    links: [
+      { href: "/shop", label: "All parts" },
+      ...bikes.map((b) => ({ href: `/shop/${b.slug}`, label: `${b.name} parts` })),
+      { href: "/products/beat-silencer-chrome", label: "Beat silencer" },
+      { href: "/cart", label: "Your cart" },
+    ],
+  },
+  {
+    title: "ABMS",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About us" },
+      { href: "/blog", label: "Bike care guides" },
+      { href: "/contact", label: "Contact and FAQs" },
+      { href: site.tiktok, label: "TikTok videos" },
+      { href: site.mapUrl, label: "Find us on the map" },
+    ],
+  },
 ];
 
-const link = "inline-block py-1.5 text-white/80 hover:text-yellow";
-const heading = "slant mb-3 text-2xl text-yellow";
+const contacts = [
+  { icon: MapPin, title: "Visit the workshop", text: site.fullAddress, href: site.mapUrl },
+  { icon: Phone, title: "Call or WhatsApp", text: site.phoneDisplay, href: `tel:+${site.whatsapp}` },
+  site.email
+    ? { icon: Mail, title: "Email us", text: site.email, href: `mailto:${site.email}` }
+    : { icon: Play, title: "Watch our work", text: "Workshop videos on TikTok", href: site.tiktok },
+];
+
+const newTab = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export function Footer() {
   return (
@@ -49,59 +71,38 @@ export function Footer() {
       </div>
 
       <div className="bg-coal">
-        <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-16 md:grid-cols-4 lg:grid-cols-[1.4fr_0.85fr_0.85fr_1fr_1fr] lg:gap-x-12">
-          <div className="col-span-2 flex items-start gap-5 md:col-span-4 lg:col-span-1 lg:block">
-            <Image src="/logo.webp" alt="ABMS logo" width={130} height={130} className="size-24 shrink-0 lg:size-32" />
-            <div className="lg:mt-5">
-              <p className="text-lg font-semibold">{site.fullName}</p>
-              <p className="mt-2 max-w-sm text-white/80">
-                Shock parts, silencers, locks and workshop service for everyday Pakistani bikes.
-              </p>
-              <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex max-w-sm gap-2 py-1 text-white/80 hover:text-yellow">
-                <MapPin className="mt-0.5 size-5 shrink-0" />
-                <address className="not-italic">{site.fullAddress}</address>
-              </a>
-              <a href={site.tiktok} target="_blank" rel="noopener noreferrer" className={`${link} mt-1`}>ABMS on TikTok</a>
-              {site.email && (
-                <a href={`mailto:${site.email}`} className={`${link} mt-1 break-all`}>
-                  <Mail className="mr-2 inline size-4.5" />
-                  {site.email}
-                </a>
-              )}
+        <div className="wrap py-12 sm:py-16">
+          <div className="grid gap-x-8 gap-y-7 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex items-center gap-4">
+              <Image src="/logo.webp" alt="ABMS logo" width={88} height={88} className="size-22 shrink-0" />
+              <p className="text-lg leading-snug font-semibold">{site.fullName}</p>
             </div>
+            {contacts.map(({ icon: Icon, title, text, href }) => (
+              <a key={title} href={href} {...newTab(href)} className="group flex items-start gap-4 lg:pt-3">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-red transition-colors group-hover:bg-yellow group-hover:text-ink">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-lg font-semibold group-hover:text-yellow">{title}</span>
+                  <span className="mt-0.5 block break-words text-white/80">{text}</span>
+                </span>
+              </a>
+            ))}
           </div>
-          {partGroups.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h3 className={heading}>{group.title}</h3>
-              <ul>
-                {group.items.map((c) => (
-                  <li key={c.slug}>
-                    <Link className={link} href={`/shop/${c.slug}`}>{c.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-          <nav aria-label="Shop by bike">
-            <h3 className={heading}>Shop by bike</h3>
-            <ul>
-              {bikes.map((b) => (
-                <li key={b.slug}>
-                  <Link className={link} href={`/shop/${b.slug}`}>{b.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="Pages">
-            <h3 className={heading}>ABMS</h3>
-            <ul>
-              {pages.map((p) => (
-                <li key={p.href}>
-                  <Link className={link} href={p.href}>{p.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-10 sm:gap-x-8 lg:grid-cols-4">
+            {columns.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <h3 className="slant mb-3 text-2xl text-yellow">{column.title}</h3>
+                <ul>
+                  {column.links.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link href={href} {...newTab(href)} className="inline-block py-1.5 text-white/80 hover:text-yellow">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
       </div>
 

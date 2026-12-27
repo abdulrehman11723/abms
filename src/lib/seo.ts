@@ -56,6 +56,7 @@ const hook: Record<Product["category"], string> = {
   springs: "Brings back the right height and support",
   silencers: "Chrome finish with the name stamped in the metal",
   locks: "Metal lock with keys and engraved ABMS name",
+  cupsets: "For a handle that turns smoothly",
   accessories: "Made for everyday bikes",
   electrical: "For a steady spark and easy starting",
   "oil-seals": "Stops oil leaking from the front shock",

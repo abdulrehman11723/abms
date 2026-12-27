@@ -107,14 +107,29 @@ const pages: Record<string, Omit<Collection, "slug" | "name">> = {
       { q: "Does the lock fit every bike?", a: "Fitting depends on the bike. Send us your model on WhatsApp and we will confirm it." },
     ],
   },
+  cupsets: {
+    keyword: "bike handle cupset in lahore",
+    title: "Bike Handle Cupset in Lahore | ABMS Cone & Cup Set",
+    description: "Bike handle cupset in Lahore by ABMS: cups and caged steel balls for smooth steering. Send your bike model on WhatsApp for the price and size.",
+    h1: "Bike handle cupsets in Lahore",
+    intro: "The ABMS cone and cup set for the handle, with our name on the box and on the metal.",
+    sections: [
+      { heading: "Signs of a worn handle cupset", text: "The handle clicks into the middle, feels rough when you turn it slowly, or knocks when you brake. Lift the front wheel and turn the handle from side to side. It should move freely, with no step. If the handle shakes at speed, our guide to [bike handle shaking](/blog/bike-handle-shaking-cupset) lists the other causes too." },
+      { heading: "What to check at the same time", text: "To change the cupset, the wheel, the [front shocks](/shop/front-shocks) and the handle have to come off. That makes it the right moment to look at the [oil seals](/shop/oil-seals) and the shock rods, so you pay for the work only once." },
+    ],
+    faqs: [
+      { q: "What comes in the ABMS handle cupset box?", a: "The photo shows the set as it comes: metal cups and cones, and two rings of steel balls held in cages." },
+      { q: "Which bikes does the ABMS cupset fit?", a: "Send us your bike model and year on WhatsApp. We confirm the size before you order." },
+    ],
+  },
   accessories: {
     keyword: "bike accessories in lahore",
     title: "Bike Accessories in Lahore | Footrest, Mud Flap | ABMS",
-    description: "Bike accessories in Lahore for Honda CD 70 and CG 125: MT footrest, extended mud flap and handle cupset. See photos and prices, order on WhatsApp.",
+    description: "Bike accessories in Lahore for Honda CD 70 and CG 125: the wide MT footrest and the extended mud flap. See photos and prices, and order on WhatsApp.",
     h1: "Bike accessories in Lahore",
-    intro: "Footrests, mud flaps and handle cupsets for everyday Honda bikes.",
+    intro: "Footrests and mud flaps for everyday Honda bikes.",
     sections: [
-      { heading: "Small parts that change the daily ride", text: "A wide footrest gives a passenger a proper place for their feet. An extended mud flap keeps rain and road dirt off the engine and your shoes. A fresh handle cupset makes the steering turn smoothly again. If yours clicks or sticks, read about [bike handle shaking](/blog/bike-handle-shaking-cupset)." },
+      { heading: "Small parts that change the daily ride", text: "A wide footrest gives a passenger a proper place for their feet. An extended mud flap keeps rain and road dirt off the engine and your shoes. A fresh [handle cupset](/shop/cupsets) makes the steering turn smoothly again. If yours clicks or sticks, read about [bike handle shaking](/blog/bike-handle-shaking-cupset)." },
       { heading: "Check the fitting first", text: "Accessories are made for a particular bike. The footrest here is for CD 70 and the mud flap is for CG 125. See everything for the [CD 70](/shop/cd-70) or the [CG 125](/shop/cg-125). If you ride another model, message us before you order." },
     ],
     faqs: [

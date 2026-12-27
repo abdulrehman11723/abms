@@ -5,11 +5,12 @@ export const categories = [
   { slug: "shock-pumps", name: "Shock Pumps", cover: "abms-rear-shock-pump-cg-125" },
   { slug: "springs", name: "Springs", cover: "rear-shock-spring-cg-125" },
   { slug: "locks", name: "Locks", cover: "abms-safety-lock-black" },
-  { slug: "accessories", name: "Accessories", cover: "abms-handle-cupset" },
+  { slug: "cupsets", name: "Cupsets", cover: "abms-handle-cupset" },
+  { slug: "accessories", name: "Accessories", cover: "mt-footrest-cd-70" },
   { slug: "electrical", name: "Electrical", cover: "abms-genuine-cdi-unit" },
   { slug: "oil-seals", name: "Oil Seals", cover: "oil-seal-cg-125" },
   { slug: "shock-parts", name: "Shock Parts", cover: "front-shock-nozzle-cg-125" },
-  { slug: "services", name: "Workshop Services", cover: null },
+  { slug: "services", name: "Workshop Services", cover: "cg-125-engine-repair" },
 ] as const;
 
 export const bikes = [
@@ -75,7 +76,7 @@ const entries: Entry[] = [
   { slug: "control-spring-china-bike", title: "Control Spring China Bike", description: "Control spring for China bikes.", category: "springs", bike: "china-bike", price: null, about: "A small spring that works inside the front shock. Compare its size with your old one before you order." },
   { slug: "front-shock-nozzle-cg-125", title: "Front Shock Nozzle CG 125", description: "Front shock nozzle for CG 125.", category: "shock-parts", bike: "cg-125", price: null },
   { slug: "front-shock-nozzle-cd-70", title: "Front Shock Nozzle CD 70", description: "Front shock nozzle for CD 70.", category: "shock-parts", bike: "cd-70", price: null },
-  { slug: "abms-handle-cupset", title: "ABMS Handle Cupset", description: "ABMS handle cupset for motorcycles.", category: "accessories", price: null, about: "The cupset sits in the neck of the frame, where the handle turns. A worn one makes the handle feel loose or stick in one position." },
+  { slug: "abms-handle-cupset", title: "ABMS Handle Cupset", description: "ABMS handle cupset for motorcycles.", category: "cupsets", price: null, about: "The cupset sits in the neck of the frame, where the handle turns. A worn one makes the handle feel loose or stick in one position." },
   { slug: "cg-125-engine-repair", title: "CG 125 Engine Repair", description: "Engine repair for CG 125 at our workshop.", category: "services", bike: "cg-125", price: null, about: "Bring your bike to our workshop and our mechanics will check the engine. Send us a message first so we can give you a time." },
 ];
 
