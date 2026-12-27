@@ -97,7 +97,7 @@ How can I protect my bike from theft in Lahore? Use the handle lock and a second
 What should I do first if my bike is stolen? Call 15 at once with the number plate, colour, place and time. Then register an FIR at the police station of that area.
 Is the handle lock enough? No. It can be forced quickly. A second lock makes the bike slower and noisier to steal.
 Which bike lock is best? A solid metal lock that fits your bike and is easy to carry, because the best lock is the one you use every time.
-What is the bike safety lock price in Lahore? ABMS locks start from {price:abms-safety-lock-chrome} for the chrome safety lock. Delivery is separate.
+What is the bike safety lock price in Lahore? ABMS locks start from {price:abms-heavy-duty-mini-lock} for the heavy duty mini lock. Delivery is separate.
 Do disc locks work on CD 70? A disc lock needs a disc brake. Many CD 70 bikes have drum brakes, so ask which lock suits yours.
 Is a tracker better than a lock? They do different jobs. A lock slows the thief down, and a tracker helps to find the bike afterwards. Using both is best.
 Should I lock my bike at home? Yes. Lock it and keep it inside the gate, because bikes are also taken from streets and garages at night.
