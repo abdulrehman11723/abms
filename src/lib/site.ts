@@ -9,7 +9,7 @@ export const site = {
   name: "ABMS",
   fullName: "Abdul Rehman Auto & Shock Specialist",
   description:
-    "Shocks, shock pumps, springs, silencers and locks for CD 70, CG 125 and China bikes. Order directly on WhatsApp.",
+    "Beat silencers, shocks, shock pumps, springs, cupsets and locks for CD 70, CG 125 and China bikes. Order directly on WhatsApp.",
   /** Orders are sent to this number. Country code first, digits only. */
   whatsapp: "923144712975",
   /** Orders sent by email go here. The email button stays hidden while this is empty. */

@@ -95,7 +95,7 @@ npm run build
 | `robots.txt` | `src/app/robots.ts` |
 | `/llms.txt`, `/pricing.md`, `/agents.md` | `src/app/<file name>/route.ts` (built from the product list) |
 
-Products with `price: null` show "Price on WhatsApp". Replace null with the price in rupees.
+Products with `price: null` show "Price on WhatsApp". Replace null with the price in rupees. After any change to products, set `catalogUpdated` in the same file to that day.
 
 ### Images
 

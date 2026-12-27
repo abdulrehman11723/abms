@@ -42,6 +42,9 @@ type Entry = Omit<Product, "images"> & {
   images?: string[];
 };
 
+/** The day the products, prices or photos last changed. Update it with them: the sitemap tells Google this date. */
+export const catalogUpdated = "2026-12-27";
+
 const entries: Entry[] = [
   { slug: "front-shock-genuine-cg-125", title: "Front Shock Genuine CG 125", description: "Genuine front shock for CG 125.", category: "front-shocks", bike: "cg-125", price: 7500, images: ["cg-125-front-shock"] },
   { slug: "front-shock-genuine-cd-70", title: "Front Shock Genuine CD 70", description: "Genuine front shock for CD 70.", category: "front-shocks", bike: "cd-70", price: 6500, images: ["cd-70-front-shock"] },
