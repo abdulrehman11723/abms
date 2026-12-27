@@ -57,7 +57,7 @@ export default async function CollectionPage({ params }: PageProps<"/shop/[slug]
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-muted">Prices do not include delivery.</p>
+          <p className="mt-4 text-muted">{c.slug === "services" ? "New parts are separate." : "Prices do not include delivery."}</p>
         </div>
       </section>
       {guides.length > 0 && (

@@ -143,7 +143,7 @@ export function HomeGuide() {
             <h3 className="slant text-3xl">Bike tuning and service</h3>
             <p className="mt-3">
               Low pickup, hard starting or poor petrol average? Book a <A href="/products/cg-125-tuning">CG 125 tuning</A> or a{" "}
-              <A href="/products/cd-70-tuning">CD 70 tuning</A> with our mechanics. If the bike cuts out when it gets hot, tell us,
+              <A href="/products/cd-70-tuning">CD 70 tuning</A> with our mechanics, or ask about <A href="/products/cg-125-engine-repair">CG 125 engine repair</A>. If the bike cuts out when it gets hot, tell us,
               because the <A href="/shop/electrical">CDI unit</A> may be the cause and not the tuning. Before you book, try our <A href="/blog/increase-bike-petrol-average">petrol average tips</A>.
             </p>
           </div>

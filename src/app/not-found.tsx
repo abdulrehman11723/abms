@@ -14,7 +14,7 @@ export default function NotFound() {
     <>
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <div className="absolute inset-y-0 right-0 -z-10 w-full sm:w-1/2">
-          <Image src={imageSrc("rear-shock-spring-china-bike")} alt="" fill loading="eager" sizes="(min-width: 640px) 50vw, 100vw" className="object-cover opacity-35 sm:opacity-90" />
+          <Image src={imageSrc("cd-70-rear-spring-black")} alt="" fill loading="eager" sizes="(min-width: 640px) 50vw, 100vw" className="object-cover opacity-35 sm:opacity-90" />
           <div className="absolute inset-0 bg-linear-to-r from-ink to-transparent" />
         </div>
         <div className="wrap py-16 sm:py-28">

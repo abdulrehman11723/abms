@@ -87,15 +87,17 @@ Ask for the bike when it is warm and look for these signs:
 
 Take a short ride before you pay, and measure your [bike petrol average](/blog/increase-bike-petrol-average) over the next two tanks. A good job shows in the numbers, not only in the sound.
 
+If the engine itself has a fault, ask us about [CG 125 engine repair](/products/cg-125-engine-repair).
+
 Be careful if someone suggests opening the engine during a normal tuning. Ask for the reason, and ask to see the worn part.
 
 ## Book a tuning with ABMS
 
-We tune the [Honda CG 125](/products/cg-125-tuning) and the [Honda CD 70](/products/cd-70-tuning). Tell us your model year and the problem on WhatsApp, and add a short video of the engine if you can. We will reply with a price and a time. See the [bike tuning](/shop/services) page to start.
+We tune the [Honda CG 125](/products/cg-125-tuning) and the [Honda CD 70](/products/cd-70-tuning). Tell us your model year and the problem on WhatsApp, and add a short video of the engine if you can. We will reply with a time. See the [bike tuning](/shop/services) page to start.
 `,
   faqs: `
 What does bike tuning include? A full tuning covers the plug, air filter, carburettor, valves, cables, chain, brakes and oil check.
-How much does bike tuning cost in Lahore? It depends on the bike and the parts it needs. Send ABMS your model on WhatsApp and we will tell you the price first.
+How much does bike tuning cost in Lahore? At ABMS, regular tuning is {price:cd-70-tuning} for the CD 70 and {price:cg-125-tuning} for the CG 125. General tuning is {price:cd-70-general-tuning} and {price:cg-125-general-tuning}. New parts are separate.
 How often should I tune my CD 70? Follow the owner's manual, and have it checked at each oil change if you ride daily in traffic.
 How often should I tune my CG 125? Use the manual's service times as a base. Dusty roads and heavy loads mean it needs attention sooner.
 Can tuning improve petrol average? Yes, if the bike was out of tune. It brings the average back to normal but cannot go beyond what the engine allows.

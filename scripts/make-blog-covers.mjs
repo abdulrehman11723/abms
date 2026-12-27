@@ -1,5 +1,6 @@
 // Builds a 1200x675 cover for each blog post from the shop's own photos.
 // Usage: node scripts/make-blog-covers.mjs   (panels are listed in src/content/blog/covers.json)
+// When a live cover changes, raise its "version" there: the host keeps old pictures under the same name for weeks.
 import fs from "node:fs";
 import sharp from "sharp";
 
@@ -24,8 +25,8 @@ const focus = {
   "oil-seal-cd-70": [0.72, 0.48, 0.6],
   "oil-seal-cg-125": [0.71, 0.495, 0.6],
   "oil-seal-china-bike": [0.71, 0.495, 0.6],
-  "front-shock-genuine-cd-70": [0.5, 0.55, 0.88],
-  "front-shock-genuine-cg-125": [0.48, 0.5, 0.8],
+  "cg-125-front-shock": [0.5, 0.55, 0.88],
+  "china-bike-front-shock": [0.48, 0.5, 0.8],
 };
 
 /** Crops around a point. Where the crop passes the edge of a photo, the mat is mirrored to fill it. */
@@ -56,7 +57,7 @@ async function panel(source, width, shift) {
   return sharp(`public/parts/${source}.webp`).resize(width, H, { fit: "cover" }).toBuffer();
 }
 
-async function cover(slug, sources) {
+async function cover(slug, sources, version) {
   const n = sources.length;
   // Give the whole bike more room than the close-ups.
   const share = sources.map((s) => (s === "bike:whole" ? 1.9 : 1));
@@ -80,8 +81,8 @@ async function cover(slug, sources) {
   await sharp({ create: { width: W, height: H, channels: 3, background: "#0e0d11" } })
     .composite([...layers, { input: Buffer.from(`<svg width="${W}" height="${H}">${lines}</svg>`) }])
     .webp({ quality: 80 })
-    .toFile(`public/blog/${slug}.webp`);
+    .toFile(`public/blog/${slug}${version ? `-v${version}` : ""}.webp`);
 }
 
-await Promise.all(Object.entries(covers).map(([slug, { panels }]) => cover(slug, panels)));
+await Promise.all(Object.entries(covers).map(([slug, { panels, version }]) => cover(slug, panels, version)));
 console.log(`${Object.keys(covers).length} covers written to public/blog`);

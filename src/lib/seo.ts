@@ -60,7 +60,7 @@ const hook: Record<Product["category"], string> = {
   electrical: "For a steady spark and easy starting",
   "oil-seals": "Stops oil leaking from the front shock",
   "shock-parts": "Repair your front shock instead of replacing it",
-  services: "Better starting, pickup and petrol average",
+  services: "Work by our own mechanics at the ABMS workshop",
 };
 
 export function productSeo(p: Product) {
@@ -127,8 +127,9 @@ export function productSchema(p: Product) {
   const url = absolute(`/products/${p.slug}`);
   const description = productDetails[p.slug] ?? p.description;
   const provider = { "@type": "Organization", "@id": businessId, name: site.name };
+  const offers = { "@type": "Offer", url, price: p.price, priceCurrency: "PKR", seller: provider, areaServed: { "@type": "Country", name: "Pakistan" } };
   if (p.category === "services")
-    return { "@context": "https://schema.org", "@type": "Service", name: p.title, serviceType: "Motorcycle tuning", description, url, provider, areaServed: { "@type": "City", name: "Lahore" } };
+    return { "@context": "https://schema.org", "@type": "Service", name: p.title, serviceType: p.slug.endsWith("tuning") ? "Motorcycle tuning" : "Motorcycle engine repair", description, url, provider, areaServed: { "@type": "City", name: "Lahore" }, ...(p.price === null ? {} : { offers }) };
   if (p.price === null) return null;
   const brand = p.title.startsWith("ABMS") ? "ABMS" : p.title.startsWith("Beat") ? "Beat" : null;
   const bike = bikeName(p.bike);
@@ -144,7 +145,7 @@ export function productSchema(p: Product) {
     image: p.images.map((i) => absolute(imageSrc(i))),
     ...(brand ? { brand: { "@type": "Brand", name: brand } } : {}),
     ...(bike ? { additionalProperty: { "@type": "PropertyValue", name: "Fits", value: bike } } : {}),
-    offers: { "@type": "Offer", url, price: p.price, priceCurrency: "PKR", seller: provider, areaServed: { "@type": "Country", name: "Pakistan" } },
+    offers,
   };
 }
 

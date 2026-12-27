@@ -97,8 +97,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <div className="mt-6 max-w-md">
               <h2 className="text-xl font-bold">{product.title} price in Lahore</h2>
               <p className="mt-2">
-                The {product.title} is {formatPrice(product.price)} at ABMS. Delivery is separate. Send the form and we confirm
-                the total for your area before you pay.
+                The {product.title} is {formatPrice(product.price)} at ABMS.{" "}
+                {isService
+                  ? "New parts are separate. Send the form and we confirm a time for your bike."
+                  : "Delivery is separate. Send the form and we confirm the total for your area before you pay."}
               </p>
             </div>
           )}

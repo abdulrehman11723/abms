@@ -172,13 +172,13 @@ const pages: Record<string, Omit<Collection, "slug" | "name">> = {
     title: "Bike Tuning in Lahore | CG 125 & CD 70 Tuning | ABMS",
     description: "Bike tuning in Lahore for Honda CG 125 and CD 70 by ABMS mechanics. Hard starting, low pickup or high petrol use? Book your tuning on WhatsApp.",
     h1: "Bike tuning in Lahore",
-    intro: "Tuning for Honda CG 125 and CD 70. Tell us the problem on WhatsApp and book a time.",
+    intro: "Regular and general tuning for Honda CG 125 and CD 70, and engine repair for the CG 125. Tell us the problem on WhatsApp and book a time.",
     sections: [
       { heading: "When your bike needs tuning", text: "Book a tuning if the bike is hard to start in the morning, has lost its pickup, uses more petrol than before or does not hold a steady idle. A bike that is ridden every day in city traffic needs it more often than one used on open roads. See what a full job includes in our [bike tuning guide](/blog/bike-tuning-guide-lahore)." },
-      { heading: "Tell us before you come", text: "Send your bike's model year and describe the problem. A short video of the engine sound helps our mechanics a lot. If the bike cuts out when hot, the [CDI unit](/shop/electrical) may be the cause. We will reply with a price and a time." },
+      { heading: "Tell us before you come", text: "Send your bike's model year and describe the problem. A short video of the engine sound helps our mechanics a lot. If the bike cuts out when hot, the [CDI unit](/shop/electrical) may be the cause. We will reply with a time." },
     ],
     faqs: [
-      { q: "How much does bike tuning cost?", a: "It depends on the bike and what it needs. Send us your model and the problem on WhatsApp and we will tell you the price first." },
+      { q: "How much does bike tuning cost?", a: "The prices for regular and general tuning are in the price list on this page, for CD 70 and CG 125. If the bike also needs parts, we tell you their price first." },
       { q: "Do I need to book a tuning?", a: "Please message us first so we can give you a time and you do not have to wait." },
     ],
   },
@@ -202,14 +202,14 @@ const pages: Record<string, Omit<Collection, "slug" | "name">> = {
     title: "Honda CG 125 Parts in Lahore | Shocks, Pumps & More | ABMS",
     description: "Honda CG 125 parts in Lahore: front shock, rear shock, shock pump, spring, oil seal and mud flap. See 125 parts prices and order on WhatsApp.",
     h1: "CG 125 parts in Lahore",
-    intro: "Shocks, pumps, springs, seals and a mud flap for the Honda CG 125, plus CG 125 tuning.",
+    intro: "Shocks, pumps, springs, seals and a mud flap for the Honda CG 125, plus CG 125 tuning and engine repair.",
     sections: [
       { heading: "Shock parts for a hard-working 125", text: "The CG 125 often carries more weight and speed than a 70, so its shocks do more work. Check the rear pumps if the back moves around in turns, and the [front shocks](/shop/front-shocks) if the bike dives when you brake. Read how to choose the [best shocks for CG 125](/blog/best-shocks-for-cg-125)." },
       { heading: "Which CG 125 do you have?", text: "Tell us the model year when you order. We check the part against your bike before we confirm, so you do not have to send it back. Still choosing a bike? Compare the [CG 125 vs CD 70](/blog/cg-125-vs-cd-70)." },
     ],
     faqs: [
       { q: "What is the CG 125 rear shock price?", a: "The current price is in the price list on this page. Delivery is separate and confirmed on WhatsApp." },
-      { q: "Do you tune CG 125 bikes?", a: "Yes. Open CG 125 Tuning on this page and send us your model year and the problem." },
+      { q: "Do you tune CG 125 bikes?", a: "Yes. Choose regular or general tuning on this page and send us your model year and the problem." },
     ],
   },
   "china-bike": {

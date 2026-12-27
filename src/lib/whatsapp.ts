@@ -29,10 +29,12 @@ export function orderMessage(lines: OrderLine[], customer?: Customer) {
       ]
     : [];
   const total = orderTotal(lines);
+  const onlyServices = lines.every((l) => l.product.category === "services");
+  const notIncluded = [...(onlyServices ? [] : ["delivery"]), ...(hasUnpriced(lines) ? ["items with no price"] : [])];
   return [
-    `Assalam o Alaikum ${site.name}, I want to ${lines.every((l) => l.product.category === "services") ? "book" : "buy"}:`,
+    `Assalam o Alaikum ${site.name}, I want to ${onlyServices ? "book" : "buy"}:`,
     items.join("\n"),
-    ...(total ? [`*Total: ${formatPrice(total)}* (without delivery${hasUnpriced(lines) ? " and items with no price" : ""})`] : []),
+    ...(total ? [`*Total: ${formatPrice(total)}*${notIncluded.length ? ` (without ${notIncluded.join(" and ")})` : ""}`] : []),
     ...(details.length ? [details.join("\n")] : []),
   ].join("\n\n");
 }

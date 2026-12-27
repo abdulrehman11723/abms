@@ -11,7 +11,7 @@ Shocks, silencers, locks and tuning for CD 70, CG 125 and China bikes, ordered o
 
 [**Visit the shop**](https://abmsmotorcycleparts.com) · [**Order on WhatsApp**](https://wa.me/923144712975) · [**Watch us on TikTok**](https://www.tiktok.com/@abdulrehman.abms.beat) · [**Find the workshop**](https://www.google.com/maps/search/?api=1&query=Sultan%20Mehmood%20Road%2C%20Bijli%20Ghar%2C%20near%20Hascol%20petrol%20pump%2C%20Sukh%20Nehar%20stop%2C%20Shalimar%20Bagh%2C%20Lahore)
 
-<img src="docs/home.webp" alt="ABMS home page with a pair of red rear shocks" width="100%">
+<img src="docs/home.webp" alt="ABMS home page with the chrome Beat silencer" width="100%">
 
 </div>
 
@@ -28,7 +28,7 @@ ABMS sells the full shock **and** the parts inside it: pumps, springs, oil seals
 | **Shocks and shock parts** | Front and rear shocks, pumps, springs, oil seals and nozzles |
 | **Beat silencer** | Our own chrome silencer, with the Beat heart stamped into the metal |
 | **ABMS locks and CDI units** | Small parts that carry our name |
-| **Workshop service** | Fitting, shock work and tuning for CD 70 and CG 125 |
+| **Workshop service** | Fitting, shock work, tuning for CD 70 and CG 125, and CG 125 engine repair |
 
 ## Order in three steps
 
@@ -86,7 +86,8 @@ npm run build
 | --- | --- |
 | Live address, WhatsApp number, order email, shop name, address, TikTok | `src/lib/site.ts` |
 | Products and prices | `src/lib/products.ts` |
-| Product photos (4:5) | `public/parts/<slug>.webp` |
+| Product photos (4:5) | `public/parts/<name>.webp`, with the name in `images` in `src/lib/products.ts` (not needed when it is the slug) |
+| Tuning prices | `src/lib/products.ts`, **and** the posters `public/tuning-*.webp` and `public/parts/*-tuning-poster.webp`, which have the prices drawn on them |
 | Home page TikTok videos | `src/lib/videos.ts`, with a cover for each in `public/videos/<id>.webp` |
 | Page text, FAQs | `src/lib/content.ts` |
 | Text and SEO of the shop pages | `src/lib/collections.ts` |
@@ -98,6 +99,7 @@ Products with `price: null` show "Price on WhatsApp". Replace null with the pric
 
 ### Images
 
+- To replace a photo that is already live, save the new one under a **new name**. Vercel can keep showing the old picture for weeks when the name stays the same. For blog covers, raise `version` in `covers.json`.
 - `node scripts/make-blog-covers.mjs` makes the blog covers from the product photos. Every post needs an entry in `src/content/blog/covers.json` first.
 - `scripts/prepare-images.mjs` crops the original photos, turns the green mat charcoal and compresses them.
 - The pictures in this file are in `docs/`. They are not used by the website.

@@ -59,7 +59,7 @@ export const categoryContent: Record<string, CategoryContent | undefined> = {
     checks: [...fitChecks, "The shock has to be opened to fit this part, so ask a mechanic if you have not done it before."],
   },
   services: {
-    intro: "Tuning for CD 70 and CG 125 at our workshop.",
+    intro: "Tuning for CD 70 and CG 125, and CG 125 engine repair, at our workshop.",
     about: "Bring your bike to our workshop and our mechanics will tune it. Send us a message first so we can give you a time.",
     checks: ["Write your bike's model year in the note.", "Tell us the problem, such as hard starting, low pickup or high petrol use."],
   },
@@ -71,7 +71,7 @@ export const faqs = [
   { q: "Which part fits my bike?", a: "Most products have the bike name in the title: CD 70, CG 125 or China Bike. If yours is a different model or you are not sure, send us a photo of the old part." },
   { q: "How much is delivery?", a: "Delivery depends on your city and the size of the parcel. We tell you the charges on WhatsApp before you confirm the order." },
   { q: "Should I change the full shock or only the pump?", a: "If the body and spring are in good condition, a new pump is often enough. If the rod is bent or the body is damaged, change the full shock. Send us a photo or video and we will advise you." },
-  { q: "Do you fit parts and tune bikes?", a: "Yes. Our workshop does fitting, service and tuning. Message us your bike model and the problem first." },
+  { q: "Do you fit parts and tune bikes?", a: "Yes. Our workshop does fitting, service, tuning and CG 125 engine repair. Message us your bike model and the problem first." },
 ];
 
 export const shockSigns = [

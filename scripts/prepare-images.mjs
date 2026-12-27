@@ -17,12 +17,12 @@ const photos = [
   ["IMG-20261121-WA0144.jpg.jpeg", "beat-silencer-chrome", 0.5, 0.5, 1],
   ["IMG-20261121-WA0154.jpg.jpeg", "beat-silencer-chrome-2", 0.5, 0.5, 1],
   ["IMG-20261121-WA0163.jpg.jpeg", "extended-mud-flap-cg-125", 0.5, 0.49, 1],
-  ["IMG-20261122-WA0038.jpg.jpeg", "rear-shock-spring-cd-70", 0.47, 0.51, 1],
+  ["IMG-20261122-WA0038.jpg.jpeg", "china-bike-rear-spring-chrome", 0.47, 0.51, 1],
   ["IMG-20261122-WA0041.jpg.jpeg", "rear-shock-spring-cg-125", 0.48, 0.51, 0.95],
-  ["IMG-20261122-WA0045.jpg.jpeg", "rear-shock-spring-china-bike", 0.515, 0.48, 0.8],
+  ["IMG-20261122-WA0045.jpg.jpeg", "cd-70-rear-spring-black", 0.515, 0.48, 0.8],
   ["IMG-20261122-WA0048.jpg.jpeg", "cg-125-rear-shock", 0.5, 0.52, 0.93],
-  ["IMG-20261122-WA0055.jpg.jpeg", "front-shock-genuine-cd-70", 0.5, 0.5, 0.95],
-  ["IMG-20261122-WA0057.jpg.jpeg", "front-shock-genuine-cg-125", 0.5, 0.5, 1],
+  ["IMG-20261122-WA0055.jpg.jpeg", "cg-125-front-shock", 0.5, 0.5, 0.95],
+  ["IMG-20261122-WA0057.jpg.jpeg", "china-bike-front-shock", 0.5, 0.5, 1],
   ["IMG-20261205-WA0044.jpg.jpeg", "mt-footrest-cd-70", 0.5, 0.52, 1],
   ["IMG-20261205-WA0065.jpg.jpeg", "oil-seal-cd-70", 0.51, 0.47, 0.8],
   ["IMG-20261205-WA0067.jpg.jpeg", "oil-seal-cg-125", 0.51, 0.5, 0.85],
@@ -32,15 +32,23 @@ const photos = [
   ["IMG-20261205-WA0078.jpg.jpeg", "control-spring-china-bike", 0.485, 0.545, 0.6],
   ["IMG-20261205-WA0089.jpg.jpeg", "front-shock-nozzle-cd-70", 0.48, 0.49, 0.95],
   ["IMG-20261205-WA0091.jpg.jpeg", "front-shock-nozzle-cg-125", 0.49, 0.47, 0.95],
-  ["IMG-20261206-WA0073(1).jpg.jpeg", "china-jh-90-front-shock", 0.5, 0.5, 1],
+  ["IMG-20261206-WA0073(1).jpg.jpeg", "cd-70-front-shock", 0.5, 0.5, 1],
+  // These four came later and are in the folder above the others.
+  ["../../WhatsApp Image 2026-12-27 at 2.25.26 PM.jpeg", "abms-handle-cupset", 0.5, 0.4625, 1],
+  ["../../IMG-20261207-WA0002.jpg.jpeg", "cd-70-tuning-poster", 0.5, 0.645, 1],
+  ["../../IMG-20261206-WA0079.jpg.jpeg", "cg-125-tuning-poster", 0.5, 0.59, 1],
+  ["../../IMG-20261206-WA0079.jpg.jpeg", "cg-125-engine-repair", 0.745, 0.735, 0.51],
   ["IMG-20261206-WA0075.jpg.jpeg", "rear-shock-genuine-cd-70", 0.5, 0.5, 1],
   ["IMG-20261206-WA0077.jpg.jpeg", "rear-shock-china-bike", 0.5, 0.5, 1],
 ];
 
 // Black parts get a lighter mat so they stay visible.
-const darkParts = /cdi|lock-black|mud-flap|footrest|oil-seal|control-spring|spring-china/;
+const darkParts = /cdi|lock-black|mud-flap|footrest|oil-seal|control-spring|spring-black/;
 // These have brass or gold in them, so yellow tones are left alone.
 const goldParts = /pump-cd-70|lock|silencer/;
+
+// Pictures that were not taken on the green mat.
+const noMat = /tuning|engine/;
 
 const smooth = (a, b, x) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -80,7 +88,7 @@ async function photo([file, name, cx, cy, size]) {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  neutralMat(data, name);
+  if (!noMat.test(name)) neutralMat(data, name);
   await sharp(data, { raw: info }).webp({ quality: 82 }).toFile(`public/parts/${name}.webp`);
 }
 
@@ -106,6 +114,8 @@ async function badge(file, outputs) {
 }
 
 await Promise.all([
+  sharp(`${src}/../IMG-20261207-WA0002.jpg.jpeg`).webp({ quality: 84 }).toFile("public/tuning-cd-70.webp"),
+  sharp(`${src}/../IMG-20261206-WA0079.jpg.jpeg`).webp({ quality: 84 }).toFile("public/tuning-cg-125.webp"),
   ...photos.map(photo),
   badge("ABMS logo.png", [["public/logo.webp", 640]]),
   badge("ABMS Favicon.png", [["src/app/icon.png", 192], ["src/app/apple-icon.png", 180]]),

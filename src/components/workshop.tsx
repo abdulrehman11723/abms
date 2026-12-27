@@ -17,13 +17,14 @@ export function Workshop() {
         <img {...mobile} className="h-auto w-full rounded-xl" />
       </picture>
       <div>
-        <SectionHeading title="Service and tuning" />
+        <SectionHeading title="Our workshop" />
         <p className="text-lg">
           ABMS is a workshop as well as a parts shop. Our mechanics work on shocks and offer{" "}
-          <Link href="/shop/services" className="border-b-2 border-red font-semibold hover:text-red">bike tuning</Link> for CD 70 and CG 125, so
+          <Link href="/shop/services" className="border-b-2 border-red font-semibold hover:text-red">bike tuning</Link> for CD 70 and
+          CG 125, and <Link href="/products/cg-125-engine-repair" className="border-b-2 border-red font-semibold hover:text-red">CG 125 engine repair</Link>, so
           you can have your part fitted by the people who sold it.
         </p>
-        <p className="mt-4 text-lg">Tell us your bike model and what is wrong. We will reply with a time and a price.</p>
+        <p className="mt-4 text-lg">Tell us your bike model and what is wrong. We will reply with a time.</p>
         <a
           href={whatsappUrl(`Assalam o Alaikum ${site.name}, I want to ask about service/tuning for my bike. Model: `)}
           target="_blank"

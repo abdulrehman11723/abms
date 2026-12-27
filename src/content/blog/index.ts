@@ -47,7 +47,7 @@ function prepare(raw: RawPost) {
   if (!cover) throw new Error(`Add ${raw.slug} to covers.json and run scripts/make-blog-covers.mjs`);
   return {
     ...raw,
-    image: `/blog/${raw.slug}.webp`,
+    image: `/blog/${raw.slug}${"version" in cover ? `-v${cover.version}` : ""}.webp`,
     imageAlt: cover.alt,
     topicName: topics.find((t) => t.slug === raw.topic)!.name,
     body,
