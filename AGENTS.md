@@ -18,7 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## About this project
 
-Storefront of ABMS (Abdul Rehman Auto & Shock Specialist), Lahore. There is no backend, database or payment: an order opens in WhatsApp as a ready-written message. README.md lists which file to edit for each change.
+Storefront of ABMS (Abdul Rehman Auto & Shock Specialist), Lahore. There is no database or payment: an order opens in WhatsApp as a ready-written message. The only server code is `src/app/api/verify/route.ts`, which checks the sticker codes of the Beat silencer. README.md lists which file to edit for each change.
 
 Commands: `npm run dev`, `npm run lint`, `npm run build`. There is no test suite, so run lint and build before you call a change finished.
 
@@ -31,6 +31,7 @@ Commands: `npm run dev`, `npm run lint`, `npm run build`. There is no test suite
 - Every page needs its own title (60 characters or fewer), description (155 or fewer), canonical and one h1. Use `pageMetadata` in `src/lib/seo.ts`.
 - Never repeat an FAQ question on another page that has FAQ schema.
 - Put an image file in `public/` before you add code that uses it.
+- The repository is public. Never commit sticker codes, `VERIFY_SECRET` or the Google Sheet address.
 - Check layouts at 320, 390, 1024 and 1280 pixels.
 
 ### Adding a blog post

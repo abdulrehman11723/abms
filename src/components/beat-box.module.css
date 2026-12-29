@@ -1,0 +1,320 @@
+/*
+ * The gift box on /verify, drawn with CSS only: no picture, no 3D library.
+ * Every size is in em, so font-size alone scales the whole box.
+ * The glow is made of shadows, not filters: a filter would flatten the 3D.
+ */
+.stage {
+  --s: 13em; /* width and depth of the body */
+  --h: 10.5em; /* height of the body */
+  --ls: 14.2em; /* width and depth of the lid */
+  --lh: 3.8em; /* height of the lid */
+  --gold: linear-gradient(90deg, #b8650a, #ffd35c 30%, #fff0b0 48%, #ffc23a 66%, #b8650a);
+  position: relative;
+  font-size: clamp(8.2px, 2.55vw, 18px);
+  display: grid;
+  place-items: center;
+  height: 26em;
+  padding-top: 6em;
+  perspective: 70em;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+@media (width >= 64rem) {
+  .stage {
+    font-size: clamp(15px, 1.6vw, 21px);
+    height: 31em;
+  }
+}
+.motion,
+.box {
+  position: relative;
+  width: var(--s);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+.motion {
+  animation:
+    arrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    sway 11s 1.5s ease-in-out infinite;
+}
+.stage:active .motion {
+  animation-play-state: paused;
+}
+.box {
+  transform: rotateX(var(--rx, -20deg)) rotateY(var(--ry, -45deg));
+}
+
+/* Walls of red glass. --i is the side, 0 to 3, going round the box. */
+.side {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--fw);
+  height: 100%;
+  margin-left: calc(var(--fw) / -2);
+  transform: rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--fw) / 2));
+  border: 0.1em solid #ff8a75;
+  transform-style: preserve-3d;
+  background:
+    linear-gradient(115deg, transparent 12%, #ffffff40 22%, transparent 34%),
+    linear-gradient(170deg, #ff3b2b8c, #d60a0a66 45%, #8a020299);
+}
+.side:nth-child(even) {
+  background:
+    linear-gradient(115deg, transparent 58%, #ffffff26 66%, transparent 76%),
+    linear-gradient(170deg, #e01a148c, #a0050566 50%, #5a0000a6);
+}
+.body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.body .side {
+  --fw: var(--s);
+  box-shadow:
+    0 0 1.6em #ff1f1f80,
+    inset 0 0 2.6em #ff3a2a99;
+}
+/* The light inside. It shows in the gap under the lid. */
+.light {
+  position: absolute;
+  top: calc(50% - var(--s) / 2);
+  left: calc(50% - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+  background: radial-gradient(#fffbe0cc, #ffd84d99 35%, #ff8a0066 75%, #ff5a0040);
+  box-shadow:
+    0 0 0.8em #ffe27a,
+    0 0 3em #ff9d1e;
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+.lid {
+  position: absolute;
+  top: calc(var(--lh) * -0.55);
+  left: calc(50% - var(--ls) / 2);
+  width: var(--ls);
+  height: var(--lh);
+  transform-style: preserve-3d;
+  transform: translateY(-3em);
+  transition: transform 900ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.lid .side {
+  --fw: var(--ls);
+}
+.hover {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: hover 3.2s ease-in-out infinite;
+}
+.top,
+.under {
+  position: absolute;
+  top: calc(50% - var(--ls) / 2);
+  left: 0;
+  width: var(--ls);
+  height: var(--ls);
+}
+.top {
+  border: 0.09em solid #ff8a75;
+  background:
+    linear-gradient(90deg, transparent 43%, #0003 43%, #0000 44%, #0000 56%, #0003 57%, transparent 57%),
+    linear-gradient(135deg, #ff5a45b3, #e0121299 50%, #a90505b3);
+  transform: rotateX(90deg) translateZ(calc(var(--lh) / 2));
+}
+.under {
+  background: radial-gradient(#ffc13a80, #b3300059 70%, #6d020240);
+  transform: rotateX(-90deg) translateZ(calc(var(--lh) / 2 - 0.2em));
+}
+/* Tips away from the viewer. The two turns put the tip along the line of sight. */
+.open .lid,
+:global(body):has([data-verified]) .lid {
+  transform: rotateY(45deg) translate3d(0, -4.6em, -9em) rotateX(48deg) rotateY(-45deg);
+}
+
+/* Ribbon */
+.ribbon,
+.across {
+  position: absolute;
+  background: var(--gold);
+  box-shadow: 0 0 0.5em #0006;
+}
+.ribbon {
+  inset: 0 auto 0 calc(50% - 1.05em);
+  width: 2.1em;
+}
+.across {
+  top: calc(50% - 1.05em);
+  left: 0;
+  width: 100%;
+  height: 2.1em;
+  background: linear-gradient(#b8650a, #ffd35c 30%, #fff0b0 48%, #ffc23a 66%, #b8650a);
+}
+.name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.1em;
+  place-items: center;
+  color: #ffe9a8;
+  backface-visibility: hidden;
+  text-shadow:
+    0 0 0.35em #ff9d1e,
+    0 0.05em 0 #7a0000;
+}
+.name span {
+  font-size: 2.1em;
+}
+.seal {
+  position: absolute;
+  top: calc(50% - 2.1em);
+  left: calc(50% - 2.3em);
+  display: grid;
+  width: 4.6em;
+  height: 4.6em;
+  place-items: center;
+  border: 0.18em solid #fff0b0;
+  border-radius: 50%;
+  color: #8e0404;
+  backface-visibility: hidden;
+  background: radial-gradient(circle at 35% 30%, #fff3bf, #ffc02e 55%, #c9760c);
+  box-shadow: 0 0.2em 0.8em #0008;
+}
+.seal svg {
+  width: 2.9em;
+  height: 2.9em;
+}
+/* Two crossed copies, so the bow is there from every side */
+.bow {
+  position: absolute;
+  bottom: calc(100% - 0.5em);
+  left: calc(50% - 5em);
+  width: 10em;
+  height: 5.6em;
+  overflow: visible;
+}
+
+/* The heart waits inside the box and rises when the lid is off. */
+.heart {
+  position: absolute;
+  top: 1em;
+  left: calc(50% - 4em);
+  width: 8em;
+  height: 7.4em;
+  transform-style: preserve-3d;
+  transform: rotateY(45deg) scale3d(0.85, 0.85, 0.85);
+  transition: transform 900ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.open .heart,
+:global(body):has([data-verified]) .heart {
+  transform: translateY(-8em) rotateY(45deg);
+}
+.beat {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.beat svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ecg {
+  stroke-dasharray: 1;
+  animation: draw 1.8s linear infinite;
+}
+
+/* Light on the floor */
+.floor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40em;
+  height: 40em;
+  margin: -20em 0 0 -20em;
+  background: radial-gradient(closest-side, #000 18%, #ff2a1a66 32%, #ff7a0022 60%, transparent);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 + 0.2em));
+}
+.spark {
+  position: absolute;
+  bottom: 22%;
+  width: 0.45em;
+  height: 0.45em;
+  background: #ffd35c;
+  box-shadow: 0 0 0.8em 0.1em #ff8a00;
+  opacity: 0;
+  animation: rise 4.5s linear infinite;
+}
+.spark:nth-child(3n) {
+  background: #ff4a3a;
+  box-shadow: 0 0 0.9em 0.15em #ff1a1a;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6em) rotateY(-180deg) scale(0.6);
+  }
+}
+@keyframes sway {
+  30% {
+    transform: rotateY(14deg);
+  }
+  70% {
+    transform: rotateY(-14deg);
+  }
+}
+@keyframes hover {
+  50% {
+    transform: translateY(-0.7em) rotateZ(1.2deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  40%,
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+  12% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  24% {
+    transform: scale3d(1.01, 1.01, 1.01);
+  }
+  30% {
+    transform: scale3d(1.06, 1.06, 1.06);
+  }
+}
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-17em) rotate(280deg) scale(1);
+  }
+}

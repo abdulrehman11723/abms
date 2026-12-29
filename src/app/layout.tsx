@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-wa text-white shadow-lg hover:bg-wa-dark"
+          className="fixed right-4 bottom-4 z-30 grid [body:has([data-own-chat])_&]:hidden size-14 place-items-center rounded-full bg-wa text-white shadow-lg hover:bg-wa-dark"
         >
           <WhatsAppIcon className="size-7" />
         </a>

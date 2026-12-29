@@ -3,6 +3,7 @@
 import { Menu, Search, ShoppingCart, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { site } from "@/lib/site";
@@ -23,6 +24,8 @@ const notices = ["Genuine parts", "Expert mechanics", "CD 70, CG 125 and China b
 export function Header() {
   const [open, setOpen] = useState(false);
   const { count } = useCart();
+  // The page behind the QR code has no menu, only a way to the products.
+  const plain = usePathname() === "/verify";
   const icon = "grid size-11 place-items-center rounded-md hover:bg-white/10";
 
   return (
@@ -45,43 +48,51 @@ export function Header() {
             <span className="text-orange">{"//"}</span>ABMS
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="py-3 font-medium hover:text-yellow">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center">
-          <Link href="/shop#search" aria-label="Search parts" className={icon}>
-            <Search className="size-5" />
+        {plain ? (
+          <Link href="/shop" className="btn min-h-11 border border-white/40 px-3 whitespace-nowrap max-[359px]:text-sm sm:px-4 hover:bg-white hover:text-ink">
+            View products
           </Link>
-          <Link
-            href="/cart"
-            aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
-            onClick={() => setOpen(false)}
-            className={`${icon} relative`}
-          >
-            <ShoppingCart className="size-5" />
-            {count > 0 && (
-              <span className="absolute top-0.5 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-red px-1 text-xs font-bold text-white">
-                {count}
-              </span>
-            )}
-          </Link>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen(!open)}
-            className={`${icon} lg:hidden`}
-          >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
-        </div>
+        ) : (
+          <>
+            <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
+              {nav.map((n) => (
+                <Link key={n.href} href={n.href} className="py-3 font-medium hover:text-yellow">
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex items-center">
+              <Link href="/shop#search" aria-label="Search parts" className={icon}>
+                <Search className="size-5" />
+              </Link>
+              <Link
+                href="/cart"
+                aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
+                onClick={() => setOpen(false)}
+                className={`${icon} relative`}
+              >
+                <ShoppingCart className="size-5" />
+                {count > 0 && (
+                  <span className="absolute top-0.5 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-red px-1 text-xs font-bold text-white">
+                    {count}
+                  </span>
+                )}
+              </Link>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                aria-label={open ? "Close menu" : "Open menu"}
+                onClick={() => setOpen(!open)}
+                className={`${icon} lg:hidden`}
+              >
+                {open ? <X className="size-6" /> : <Menu className="size-6" />}
+              </button>
+            </div>
+          </>
+        )}
       </div>
-      {open && (
+      {open && !plain && (
         <nav id="mobile-nav" aria-label="Main" className="max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-white/15 lg:hidden">
           <ul className="wrap py-2">
             {nav.map((n) => (

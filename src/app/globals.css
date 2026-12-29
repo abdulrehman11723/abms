@@ -9,6 +9,7 @@
   --color-mist: #f4f4f5;
   --color-coal: #1a191e;
   --animate-marquee: marquee 40s linear infinite;
+  --animate-beat: beat 1.6s ease-out infinite;
   --color-navy: #1d0b57;
   --color-red: #d60a0a;
   --color-red-dark: #ad0606;
@@ -22,6 +23,29 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* A button that swells and sends out a ring of light */
+@keyframes beat {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 1.5rem #ff2a1a80,
+      0 0 0 0 #ff3b2bb3;
+  }
+  25% {
+    transform: scale(1.045);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 1.5rem #ff2a1a80,
+      0 0 0 1.1rem #ff3b2b00;
   }
 }
 
