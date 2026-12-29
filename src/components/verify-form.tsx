@@ -14,7 +14,7 @@ export function VerifyForm() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (key: string) => String(data.get(key) ?? "").trim();
-    const link = whatsappUrl(verifyMessage(get("name"), get("phone")));
+    const link = whatsappUrl(verifyMessage(get("name"), get("city"), get("phone")));
     setUrl(link);
     window.open(link, "_blank", "noopener,noreferrer");
   }
@@ -37,6 +37,10 @@ export function VerifyForm() {
       <label className="mt-4 grid gap-1.5 font-medium">
         Your name
         <input name="name" required autoFocus pattern=".*\S.*" title="Enter your name" maxLength={80} autoComplete="name" className="field text-lg font-normal" />
+      </label>
+      <label className="mt-4 grid gap-1.5 font-medium">
+        Your city
+        <input name="city" required pattern=".*\S.*" title="Enter your city" maxLength={60} placeholder="Lahore" autoComplete="address-level2" className="field text-lg font-normal" />
       </label>
       <label className="mt-4 grid gap-1.5 font-medium">
         Your WhatsApp number
