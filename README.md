@@ -93,7 +93,6 @@ npm run build
 | Page text, FAQs | `src/lib/content.ts` |
 | Text and SEO of the shop pages | `src/lib/collections.ts` |
 | Verify page behind the silencer QR code (`/verify`, never change this address) | `src/app/verify/page.tsx`, box in `src/components/beat-box.tsx` |
-| Sticker codes for `/verify` | `issuedCodes` in `src/lib/verify-code.mjs`, then `node scripts/make-verify-codes.mjs <folder outside the project> <first new number>`. Vercel needs `VERIFY_SECRET` (same as in `.env.local`, never change it) and `VERIFY_SHEET_URL` (the Google Sheet that remembers used codes) |
 | Blog posts | `src/content/blog/` (steps are in `AGENTS.md`) |
 | `robots.txt` | `src/app/robots.ts` |
 | `/llms.txt`, `/pricing.md`, `/agents.md` | `src/app/<file name>/route.ts` (built from the product list) |

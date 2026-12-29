@@ -104,7 +104,7 @@ export function BeatBox() {
                   <div className={css.ribbon} />
                   <div className={`${css.name} slant`}>
                     <span>BEAT</span>
-                    <span>RISE</span>
+                    <span>ABMS</span>
                   </div>
                 </div>
               ))}

@@ -40,8 +40,8 @@ export function orderMessage(lines: OrderLine[], customer?: Customer) {
 }
 
 /** Sent from /verify, the page behind the QR code on the Beat silencer. */
-export const verifyMessage = ({ name, phone, code, status }: { name: string; phone: string; code: string; status: "new" | "again" | "used" }) =>
+export const verifyMessage = (name: string, phone: string) =>
   [
-    `Assalam o Alaikum ${site.name}, I bought a *Beat silencer*${status === "used" ? ". The website says my code was used before. Please check it." : " and want to verify it."}`,
-    `Name: ${name}\nWhatsApp number: ${phone}\nCode: *${code}*`,
+    `Assalam o Alaikum ${site.name}, I bought a *Beat silencer* and want to verify it.`,
+    `Name: ${name}\nWhatsApp number: ${phone}`,
   ].join("\n\n");

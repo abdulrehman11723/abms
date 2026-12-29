@@ -128,8 +128,7 @@
   transform: rotateX(-90deg) translateZ(calc(var(--lh) / 2 - 0.2em));
 }
 /* Tips away from the viewer. The two turns put the tip along the line of sight. */
-.open .lid,
-:global(body):has([data-verified]) .lid {
+.open .lid {
   transform: rotateY(45deg) translate3d(0, -4.6em, -9em) rotateX(48deg) rotateY(-45deg);
 }
 
@@ -207,8 +206,7 @@
   transform: rotateY(45deg) scale3d(0.85, 0.85, 0.85);
   transition: transform 900ms cubic-bezier(0.34, 1.3, 0.64, 1);
 }
-.open .heart,
-:global(body):has([data-verified]) .heart {
+.open .heart {
   transform: translateY(-8em) rotateY(45deg);
 }
 .beat {
